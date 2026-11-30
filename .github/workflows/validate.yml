@@ -1,0 +1,48 @@
+# PROYECTO: MotoSOS
+# MATERIA: Sistemas Programables
+# INTEGRANTES:
+# Alan Mauricio Martínez Coronado — 23240005
+# Emmanuel Alejandro García Silva — 23240007
+# Cristobal Guerrero Fernandez — 23240014
+# OBJETIVO: Validar la interfaz y Firebase en CI sin desplegar servicios.
+name: Validate MotoSOS (no deployment)
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  local-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: Interfaz
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            Interfaz/package-lock.json
+            Interfaz/functions/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: npm ci
+      - run: npm ci --prefix functions
+      - run: npx playwright install --with-deps chromium
+      - run: npm run lint
+      - run: npx tsc -b
+      - run: npm run functions:build
+      - run: npm run test:isolated
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: demo-qa-evidence
+          path: |
+            Interfaz/test-results
+            Interfaz/docs/correcciones-auditoria/capturas
+            Interfaz/.tools/correcciones/*results.json

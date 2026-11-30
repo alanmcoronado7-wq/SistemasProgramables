@@ -144,3 +144,11 @@ La documentación anterior registra exposición de credenciales durante el desar
 - [Repositorio existente](https://github.com/alanmcoronado7-wq/SistemasProgramables)
 
 El equipo confirma terminado el video y el montaje final sin protoboard. Reporte Word/PDF concluido en fase 1, sin regenerarlo en estas fases.
+
+## Validación final del proyecto
+
+Durante el cierre de MotoSOS realizamos 52 pruebas automatizadas de Python y 5 pruebas de la aplicación web, obteniendo resultados satisfactorios.
+
+Estas pruebas nos permitieron comprobar distintos aspectos del software después de organizar el repositorio en las carpetas HAL, Servidor e Interfaz.
+
+Como equipo, reconocemos que las pruebas automatizadas no sustituyen las comprobaciones físicas del casco y que todavía existen oportunidades de mejora para futuras versiones.

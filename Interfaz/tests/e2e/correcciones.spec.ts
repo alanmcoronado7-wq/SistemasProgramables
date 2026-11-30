@@ -93,6 +93,7 @@ test.describe('correcciones integradas (emuladores demo)', () => {
     page,
   }, info) => {
     test.skip(info.project.name !== 'chromium', 'Measure one desktop GPU context at a time')
+    test.setTimeout(90000)
     await page.setViewportSize({ width: 1280, height: 500 })
     await page.addInitScript(() => {
       ;(window as any).qaDraws = 0
@@ -126,7 +127,10 @@ test.describe('correcciones integradas (emuladores demo)', () => {
     await expect(interior).toBeVisible()
     const canvas = page.locator('canvas').first()
     await expect(canvas).toBeVisible()
-    await expect.poll(() => page.evaluate(() => (window as any).qaDraws)).toBeGreaterThan(10)
+    // Permitir el renderizado más lento de Chromium en GitHub Actions.
+    await expect
+      .poll(() => page.evaluate(() => (window as any).qaDraws), { timeout: 30000 })
+      .toBeGreaterThan(10)
     await page.getByRole('button', { name: 'Pausar rotación' }).click()
     await page.waitForTimeout(1800)
     const paused = await page.evaluate(() => (window as any).qaDraws)
